@@ -6,99 +6,83 @@
 <title>ABIKA | The Future Debian Experience</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg-color:#050510;--neon-blue:#00d2ff;--neon-cyan:#3a7bd5;--text-main:#e0e0e0;--text-muted:#8b9bb4;--card-bg:rgba(255,255,255,0.05)}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Rajdhani',sans-serif}
-html{scroll-behavior:smooth}
-body{background-color:var(--bg-color);color:var(--text-main);line-height:1.6;overflow-x:hidden}
-header{display:flex;flex-direction:column;align-items:center;padding:12px 5%;background:rgba(5,5,16,0.95);backdrop-filter:blur(10px);position:fixed;width:100%;top:0;z-index:1000;border-bottom:1px solid rgba(0,210,255,0.2)}
-.lang-switch{position:absolute;right:5%;top:25px;display:flex;gap:10px;z-index:1001}
-.lang-btn{background:transparent;border:1px solid rgba(0,210,255,0.3);color:var(--text-main);padding:5px 12px;border-radius:5px;cursor:pointer;font-weight:600}
-.lang-btn:hover,.lang-btn.active{background:var(--neon-blue);color:#000;box-shadow:0 0 10px var(--neon-blue)}
-.logo-text{font-size:42px;font-weight:700;letter-spacing:10px;color:#00d2ff;text-shadow:0 0 20px #00d2ff;text-decoration:none}
+body{background:#050510;color:#e0e0e0;line-height:1.6;overflow-x:hidden}
+header{display:flex;flex-direction:column;align-items:center;padding:12px 5% 15px;background:rgba(5,5,16,0.95);position:fixed;width:100%;top:0;z-index:1000;border-bottom:1px solid rgba(0,210,255,0.2)}
+.lang-switch{position:absolute;right:5%;top:20px;display:flex;gap:10px}
+.lang-btn{background:transparent;border:1px solid rgba(0,210,255,0.3);color:#fff;padding:5px 12px;border-radius:5px;cursor:pointer;font-weight:600}
+.lang-btn.active{background:#00d2ff;color:#000}
+.logo-img{height:80px;width:auto;object-fit:contain;filter:drop-shadow(0 0 15px rgba(0,210,255,0.5))}
 nav{display:flex;gap:30px;margin-top:5px}
-nav a{color:var(--text-main);text-decoration:none;font-weight:600;font-size:1.1rem}
-nav a:hover{color:var(--neon-blue)}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:220px 20px 80px;background:radial-gradient(circle at center,rgba(58,123,213,0.15) 0%,var(--bg-color) 70%)}
-.hero p{font-size:1.5rem;color:var(--text-muted);max-width:800px;margin-bottom:40px}
-.btn{display:inline-block;padding:15px 40px;font-size:1.2rem;font-weight:700;text-decoration:none;color:#000;background:linear-gradient(90deg,var(--neon-blue),var(--neon-cyan));border-radius:30px;box-shadow:0 0 15px rgba(0,210,255,0.4)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(0,210,255,0.8)}
-.logo-beat-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:25px;width:100%}
-.hexagon{width:170px;height:190px;background:#00d2ff;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;position:relative;animation:gumgum 1.6s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(0,210,255,0.9))}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:200px 20px 80px}
+.hero p{font-size:1.4rem;color:#8b9bb4;max-width:800px;margin-bottom:30px}
+.btn{display:inline-block;padding:15px 40px;font-size:1.2rem;font-weight:700;text-decoration:none;color:#000;background:linear-gradient(90deg,#00d2ff,#3a7bd5);border-radius:30px}
+.hexagon{width:170px;height:190px;background:#00d2ff;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;position:relative;animation:gumgum 1.6s ease-in-out infinite}
 .hexagon::before{content:'';position:absolute;inset:5px;background:#071233;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)}
-.hexagon span{position:relative;z-index:2;font-size:95px;font-weight:700;color:#00d2ff;text-shadow:0 0 25px #00d2ff;line-height:1}
-.abika-beat{font-size:clamp(3rem,8vw,5.5rem);letter-spacing:6px;font-weight:700;color:#00d2ff;text-shadow:0 0 25px #00d2ff,0 0 40px #3a7bd5;margin-top:2px;animation:gumgum 1.6s ease-in-out infinite}
-@keyframes gumgum{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}22%{transform:scale(1)}32%{transform:scale(1.18)}45%{transform:scale(1)}}
+.hexagon span{position:relative;z-index:2;font-size:95px;font-weight:700;color:#00d2ff}
+.abika-beat{font-size:clamp(3rem,8vw,5.5rem);letter-spacing:6px;font-weight:700;color:#00d2ff;text-shadow:0 0 25px #00d2ff;margin-top:5px;animation:gumgum 1.6s ease-in-out infinite}
+@keyframes gumgum{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}32%{transform:scale(1.18)}45%{transform:scale(1)}}
 .ekg-box{width:min(460px,92vw);height:52px;margin:10px 0 6px}
-.ekg-box svg{width:100%;height:100%;display:block;overflow:visible}
-.ekg-line{fill:none;stroke:#00d2ff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:640;stroke-dashoffset:640;animation:ekgMove 1.6s linear infinite;filter:drop-shadow(0 0 6px #00d2ff)}
-@keyframes ekgMove{0%{stroke-dashoffset:640;opacity:0}10%{opacity:1}90%{opacity:1}100%{stroke-dashoffset:-640;opacity:0}}
-.features{padding:100px 5%;text-align:center;background-color:#080812}
+.ekg-line{fill:none;stroke:#00d2ff;stroke-width:2.5;stroke-dasharray:640;stroke-dashoffset:640;animation:ekgMove 1.6s linear infinite}
+@keyframes ekgMove{0%{stroke-dashoffset:640;opacity:0}100%{stroke-dashoffset:-640;opacity:0}}
+.features{padding:100px 5%;text-align:center;background:#080812}
 .section-title{font-size:3rem;color:#fff;margin-bottom:50px}
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
-.feature-card{background:var(--card-bg);padding:40px 30px;border-radius:15px;border:1px solid rgba(0,210,255,0.1)}
-.feature-card:hover{border-color:var(--neon-blue);transform:translateY(-5px)}
-.feature-card h3{color:var(--neon-blue);font-size:1.8rem;margin-bottom:15px}
+.feature-card{background:rgba(255,255,255,0.05);padding:40px 30px;border-radius:15px;border:1px solid rgba(0,210,255,0.1)}
+.feature-card h3{color:#00d2ff;font-size:1.8rem;margin-bottom:15px}
 .specs-bar{margin-top:60px;padding:30px;background:rgba(0,210,255,0.04);border:1px solid rgba(0,210,255,0.18);border-radius:15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.spec-item h4{color:var(--neon-blue);font-size:1.3rem}
-.spec-item p{color:var(--text-muted);font-size:1.1rem}
 .screenshots{padding:100px 5%;text-align:center}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:30px;margin-top:40px}
-.gallery-item{background:var(--card-bg);border:2px solid rgba(0,210,255,0.2);border-radius:10px;padding:50px 20px;font-size:1.3rem;color:var(--text-muted)}
-.download-section{padding:100px 5%;text-align:center;background:linear-gradient(180deg,var(--bg-color) 0%,#0a1128 100%)}
-.download-section p{font-size:1.2rem;color:var(--text-muted);margin-bottom:30px}
-.iso-meta{margin-top:20px;font-size:1rem;color:var(--text-muted)}
-footer{text-align:center;padding:30px;background-color:#030308;border-top:1px solid rgba(0,210,255,0.1);color:var(--text-muted)}
-footer a{color:var(--neon-blue);text-decoration:none}
-@media(max-width:768px){.hero{padding:200px 20px 60px}.hero p{font-size:1.2rem}.gallery{grid-template-columns:1fr}.lang-switch{top:15px;right:15px}header{padding-top:50px}.hexagon{width:145px;height:160px}.hexagon span{font-size:80px}}
+.gallery-item{background:rgba(255,255,255,0.05);border-radius:10px;overflow:hidden;padding-bottom:15px}
+.gallery-item img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.download-section{padding:100px 5%;text-align:center;background:linear-gradient(180deg,#050510,#0a1128)}
+.download-section p{color:#8b9bb4;margin-bottom:30px}
+.iso-meta{margin-top:20px;color:#8b9bb4}
+footer{text-align:center;padding:30px;background:#030308;color:#8b9bb4}
+footer a{color:#00d2ff;text-decoration:none}
+@media(max-width:768px){.hero{padding:180px 20px 60px}header{padding-top:50px}}
 </style>
 </head>
 <body>
 <header>
-<div class="lang-switch">
-<button class="lang-btn active" onclick="changeLanguage('en',event)">EN</button>
-<button class="lang-btn" onclick="changeLanguage('tr',event)">TR</button>
-<button class="lang-btn" onclick="changeLanguage('ar',event)">AR</button>
-</div>
-<a href="#" class="logo-text">ABIKA</a>
+<div class="lang-switch"><button class="lang-btn active" onclick="changeLanguage('en',event)">EN</button><button class="lang-btn" onclick="changeLanguage('tr',event)">TR</button><button class="lang-btn" onclick="changeLanguage('ar',event)">AR</button></div>
+<a href="#"><img src="ABIKA/logo.jpg" alt="ABIKA Logo" class="logo-img"></a>
 <nav><a href="#features" data-i18n="nav_features">Features</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a><a href="#download" data-i18n="nav_download">Download</a></nav>
 </header>
 <section class="hero">
-<div class="logo-beat-wrap"><div class="hexagon"><span>A</span></div><div class="ekg-box"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path class="ekg-line" d="M0 20 H250 L265 8 L278 32 L290 20 H600"/></svg></div><div class="abika-beat">ABIKA</div></div>
+<div class="hexagon"><span>A</span></div>
+<div class="ekg-box"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path class="ekg-line" d="M0 20 H250 L265 8 L278 32 L290 20 H600"/></svg></div>
+<div class="abika-beat">ABIKA</div>
 <p data-i18n="hero_desc">Combining Debian's unwavering power with a modern KDE desktop and neon electric blue aesthetics.</p>
 <a href="#download" class="btn" data-i18n="hero_btn">Explore Now</a>
 </section>
 <section id="features" class="features">
 <h2 class="section-title" data-i18n="features_title">Why ABIKA?</h2>
 <div class="feature-grid">
-<div class="feature-card"><h3 data-i18n="feat1_title">🛡️ Debian Assurance</h3><p data-i18n="feat1_desc">Built on one of the world's most stable and secure foundations. Provides uninterrupted performance.</p></div>
-<div class="feature-card"><h3 data-i18n="feat2_title">🚀 KDE Plasma Power</h3><p data-i18n="feat2_desc">Shape your system exactly to your liking with the modern, sleek, and highly customizable KDE desktop environment.</p></div>
-<div class="feature-card"><h3 data-i18n="feat3_title">💙 Neon Aesthetics</h3><p data-i18n="feat3_desc">Experience a visual feast with stunning electric blue and space-themed custom wallpapers.</p></div>
+<div class="feature-card"><h3>🛡️ Debian Assurance</h3><p>Built on one of the world's most stable and secure foundations.</p></div>
+<div class="feature-card"><h3>🚀 KDE Plasma Power</h3><p>Modern, sleek, and highly customizable KDE desktop.</p></div>
+<div class="feature-card"><h3>💙 Neon Aesthetics</h3><p>Electric blue and space-themed custom wallpapers.</p></div>
 </div>
-<div class="specs-bar">
-<div class="spec-item"><h4 data-i18n="spec1_title">Architecture</h4><p>x86_64 (64-bit AMD / Intel)</p></div>
-<div class="spec-item"><h4 data-i18n="spec2_title">Memory (RAM)</h4><p data-i18n="spec2_desc">4 GB Minimum (8 GB Recommended)</p></div>
-<div class="spec-item"><h4 data-i18n="spec3_title">Storage</h4><p data-i18n="spec3_desc">25 GB Free Disk Space</p></div>
-<div class="spec-item"><h4 data-i18n="spec4_title">Desktop & Base</h4><p>Debian Stable + KDE Plasma</p></div>
-</div>
+<div class="specs-bar"><div><h4>Architecture</h4><p>x86_64 (64-bit)</p></div><div><h4>Memory (RAM)</h4><p>4 GB Minimum (8 GB Recommended)</p></div><div><h4>Storage</h4><p>25 GB Free Disk</p></div><div><h4>Desktop & Base</h4><p>Debian Stable + KDE Plasma</p></div></div>
 </section>
 <section id="gallery" class="screenshots">
 <h2 class="section-title" data-i18n="gallery_title">Visual Feast</h2>
 <div class="gallery">
-<div class="gallery-item">🖥️ <span data-i18n="gallery_sub1">Customized Calamares Installer</span><br><small>ABIKA 1.0 Kurulum Ekranı - Yakında fotoğraf eklenecek</small></div>
-<div class="gallery-item">🌌 <span data-i18n="gallery_sub2">Sleek and Modern KDE Desktop</span><br><small>ABIKA Masaüstü - Yakında fotoğraf eklenecek</small></div>
+<div class="gallery-item"><img src="ABIKA/neon-logo.jpg" alt="ABIKA Installer"><p data-i18n="gallery_sub1">Customized Calamares Installer</p></div>
+<div class="gallery-item"><img src="ABIKA/galeri1.jpg" alt="ABIKA Desktop"><p data-i18n="gallery_sub2">Sleek and Modern KDE Desktop</p></div>
 </div>
 </section>
 <section id="download" class="download-section">
 <h2 class="section-title" data-i18n="download_title">Discover ABIKA</h2>
 <p data-i18n="download_desc">Download the ISO safely and experience it on your own computer.</p>
 <a href="https://github.com/abikaos/abikaos.github.io/releases" class="btn" data-i18n="download_btn">Download ABIKA 1.0 ISO</a>
-<div class="iso-meta" data-i18n="iso_meta">Version 1.0 • 64-bit Live & Installable ISO (~4.6 GB)</div>
+<div class="iso-meta">Version 1.0 • 64-bit Live & Installable ISO (~4.6 GB)</div>
 </section>
 <footer><p>© 2026 ABIKA. <span data-i18n="footer_credit">Developed by</span> <a href="https://github.com/nurettinabika" target="_blank">Nurettin Abika</a>.</p></footer>
 <script>
-const translations={en:{nav_features:"Features",nav_gallery:"Gallery",nav_download:"Download",hero_desc:"Combining Debian's unwavering power with a modern KDE desktop and neon electric blue aesthetics.",hero_btn:"Explore Now",features_title:"Why ABIKA?",feat1_title:"🛡️ Debian Assurance",feat1_desc:"Built on one of the world's most stable and secure foundations. Provides uninterrupted performance.",feat2_title:"🚀 KDE Plasma Power",feat2_desc:"Shape your system exactly to your liking with the modern, sleek, and highly customizable KDE desktop environment.",feat3_title:"💙 Neon Aesthetics",feat3_desc:"Experience a visual feast with stunning electric blue and space-themed custom wallpapers.",spec1_title:"Architecture",spec2_title:"Memory (RAM)",spec2_desc:"4 GB Minimum (8 GB Recommended)",spec3_title:"Storage",spec3_desc:"25 GB Free Disk Space",spec4_title:"Desktop & Base",gallery_title:"Visual Feast",gallery_sub1:"Customized Calamares Installer",gallery_sub2:"Sleek and Modern KDE Desktop",download_title:"Discover ABIKA",download_desc:"Download the ISO safely and experience it on your own computer.",download_btn:"Download ABIKA 1.0 ISO",iso_meta:"Version 1.0 • 64-bit Live & Installable ISO (~4.6 GB)",footer_credit:"Developed by"},tr:{nav_features:"Özellikler",nav_gallery:"Galeri",nav_download:"İndir",hero_desc:"Debian'ın sarsılmaz gücünü, modern KDE masaüstü ve neon elektrik mavisi estetiğiyle buluşturan işletim sistemi deneyimi.",hero_btn:"Hemen İncele",features_title:"Neden ABIKA?",feat1_title:"🛡️ Debian Güvencesi",feat1_desc:"Dünyanın en kararlı ve güvenli temellerinden biri olan Debian üzerine inşa edildi. Kesintisiz performans sunar.",feat2_title:"🚀 KDE Plasma Gücü",feat2_desc:"Modern, şık ve son derece özelleştirilebilir KDE masaüstü ortamı ile sisteminizi tamamen size göre şekillendirin.",feat3_title:"💙 Neon Estetik",feat3_desc:"Göz alıcı elektrik mavisi ve uzay temalı özel duvar kağıtları ile bilgisayarınızı kullanırken görsel bir şölen yaşayın.",spec1_title:"Mimari",spec2_title:"Bellek (RAM)",spec2_desc:"Minimum 4 GB (8 GB Önerilen)",spec3_title:"Depolama",spec3_desc:"25 GB Boş Disk Alanı",spec4_title:"Masaüstü & Taban",gallery_title:"Görsel Şölen",gallery_sub1:"Özelleştirilmiş Calamares Kurulum Sihirbazı",gallery_sub2:"Şık ve Modern KDE Masaüstü",download_title:"ABIKA'yı Keşfedin",download_desc:"ISO dosyasını güvenle indirin ve kendi bilgisayarınızda deneyimleyin.",download_btn:"ABIKA 1.0 ISO İndir",iso_meta:"Sürüm 1.0 • 64-bit Canlı ve Kurulabilir ISO (~4.6 GB)",footer_credit:"Geliştirici:"},ar:{nav_features:"المميزات",nav_gallery:"المعرض",nav_download:"تحميل",hero_desc:"نجمع بين قوة دبيان الراسخة، وسطح مكتب KDE الحديث، وجماليات النيون الأزرق الكهربائي المذهلة.",hero_btn:"استكشف الآن",features_title:"لماذا ABIKA؟",feat1_title:"🛡️ ضمان دبيان",feat1_desc:"مبني على واحدة من أكثر الأسس استقراراً وأماناً في العالم. يوفر أداءً متواصلاً.",feat2_title:"🚀 قوة KDE Plasma",feat2_desc:"قم بتشكيل نظامك بالضبط كما تريد باستخدام بيئة سطح مكتب KDE الحديثة والأنيقة والقابلة للتخصيص بشكل كبير.",feat3_title:"💙 جماليات النيون",feat3_desc:"استمتع بمتعة بصرية مع خلفيات مذهلة باللون الأزرق الكهربائي ومواضيع فضائية.",spec1_title:"المعمارية",spec2_title:"الذاكرة (RAM)",spec2_desc:"4 جيجابايت كحد أدنى (يوصى بـ 8 جيجابايت)",spec3_title:"التخزين",spec3_desc:"25 جيجابايت مساحة فارغة",spec4_title:"سطح المكتب والنظام",gallery_title:"متعة بصرية",gallery_sub1:"معالج التثبيت Calamares المخصص",gallery_sub2:"سطح مكتب KDE أنيق وحديث",download_title:"اكتشف ABIKA",download_desc:"قم بتنزيل ملف ISO بأمان وجربه على جهاز الكمبيوتر الخاص بك.",download_btn:"تحميل ABIKA 1.0 ISO",iso_meta:"الإصدار 1.0 • نظام حي وقابل للتثبيت 64-بت (~4.6 جيجابايت)",footer_credit:"تم التطوير بواسطة"}};
-function changeLanguage(lang,event){document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(translations[lang][k])el.innerText=translations[lang][k]});document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));if(event)event.target.classList.add('active');localStorage.setItem('abika_lang',lang)}
-window.onload=()=>{const s=localStorage.getItem('abika_lang')||'en';changeLanguage(s)};
+const t={en:{nav_features:"Features",nav_gallery:"Gallery",nav_download:"Download",hero_desc:"Combining Debian's unwavering power with a modern KDE desktop and neon electric blue aesthetics.",hero_btn:"Explore Now",features_title:"Why ABIKA?",gallery_title:"Visual Feast",gallery_sub1:"Customized Calamares Installer",gallery_sub2:"Sleek and Modern KDE Desktop",download_title:"Discover ABIKA",download_desc:"Download the ISO safely and experience it on your own computer.",download_btn:"Download ABIKA 1.0 ISO",footer_credit:"Developed by"},tr:{nav_features:"Özellikler",nav_gallery:"Galeri",nav_download:"İndir",hero_desc:"Debian'ın sarsılmaz gücünü, modern KDE masaüstü ve neon elektrik mavisi estetiğiyle buluşturan işletim sistemi deneyimi.",hero_btn:"Hemen İncele",features_title:"Neden ABIKA?",gallery_title:"Görsel Şölen",gallery_sub1:"Özelleştirilmiş Calamares Kurulum Sihirbazı",gallery_sub2:"Şık ve Modern KDE Masaüstü",download_title:"ABIKA'yı Keşfedin",download_desc:"ISO dosyasını güvenle indirin ve kendi bilgisayarınızda deneyimleyin.",download_btn:"ABIKA 1.0 ISO İndir",footer_credit:"Geliştirici:"},ar:{nav_features:"المميزات",nav_gallery:"المعرض",nav_download:"تحميل",hero_desc:"نجمع بين قوة دبيان الراسخة، وسطح مكتب KDE الحديث، وجماليات النيون الأزرق الكهربائي المذهلة.",hero_btn:"استكشف الآن",features_title:"لماذا ABIKA؟",gallery_title:"متعة بصرية",gallery_sub1:"معالج التثبيت Calamares المخصص",gallery_sub2:"سطح مكتب KDE أنيق وحديث",download_title:"اكتشف ABIKA",download_desc:"قم بتنزيل ملف ISO بأمان وجربه على جهاز الكمبيوتر الخاص بك.",download_btn:"تحميل ABIKA 1.0 ISO",footer_credit:"تم التطوير بواسطة"}};
+function changeLanguage(l,e){document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(t[l][k])el.innerText=t[l][k]});document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));if(e)e.target.classList.add('active')}
 </script>
 </body>
 </html>
