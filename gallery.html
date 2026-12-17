@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABIKA Galeri</title>
+<title>ABIKA Gallery</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#050510;color:#fff;text-align:center;padding:30px 15px}
 h1{color:#00d2ff;font-size:50px;letter-spacing:8px}
 p{color:#8b9bb4;margin:10px 0 25px}
 a{color:#00d2ff;text-decoration:none}
+.lang-switch{display:flex;gap:10px;justify-content:center;margin-bottom:20px}
+.lang-btn{background:transparent;border:1px solid rgba(0,210,255,0.3);color:#fff;padding:5px 12px;border-radius:5px;cursor:pointer;font-weight:600}
+.lang-btn.active{background:#00d2ff;color:#000}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1100px;margin:30px auto}
 .grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:2px solid rgba(0,210,255,0.3);cursor:zoom-in;transition:transform 0.3s}
 .grid img:hover{transform:scale(1.03);border-color:#00d2ff}
 .btn{display:inline-block;background:#00d2ff;color:#000;padding:12px 30px;border-radius:30px;font-weight:bold;text-decoration:none;margin:10px}
 .btn-outline{display:inline-block;color:#00d2ff;border:2px solid #00d2ff;padding:12px 30px;border-radius:30px;font-weight:bold;text-decoration:none;margin:10px}
-/* Buyutme ekrani */
+/* Lightbox */
 .lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:9999;justify-content:center;align-items:center;flex-direction:column}
 .lightbox.open{display:flex}
 .lightbox img{max-width:92%;max-height:82vh;border-radius:12px;border:2px solid #00d2ff;box-shadow:0 0 30px rgba(0,210,255,0.5)}
@@ -23,15 +26,21 @@ a{color:#00d2ff;text-decoration:none}
 .close{position:absolute;top:20px;right:25px;font-size:40px;color:#fff;cursor:pointer;background:none;border:none}
 .prev,.next{position:absolute;top:50%;transform:translateY(-50%);font-size:40px;color:#fff;background:rgba(0,210,255,0.2);border:none;width:55px;height:55px;border-radius:50%;cursor:pointer}
 .prev{left:15px}.next{right:15px}
+@media(max-width:600px){h1{font-size:34px;letter-spacing:4px}}
 </style>
 </head>
 <body>
-<a href="index.html">← Ana Sayfaya Dön</a>
-<h1>ABIKA GALERİ</h1>
-<p>Resme tıkla, büyüsün. Oklarla gez, X ile kapat.</p>
+<div class="lang-switch">
+<button class="lang-btn active" onclick="setLang('en')">EN</button>
+<button class="lang-btn" onclick="setLang('tr')">TR</button>
+<button class="lang-btn" onclick="setLang('ar')">AR</button>
+</div>
+<a href="index.html" data-i18n="back">← Back to Home</a>
+<h1 data-i18n="title">ABIKA GALLERY</h1>
+<p data-i18n="hint">Tap a picture to enlarge it. Use the arrows to browse and X to close.</p>
 <div class="grid" id="galleryGrid">
-<img src="ABIKA/galeri1.jpg" alt="ABIKA Masaüstü">
-<img src="ABIKA/neon-logo.jpg" alt="ABIKA Kurulum">
+<img src="ABIKA/galeri1.jpg" alt="ABIKA Desktop" data-alt="alt_desktop">
+<img src="ABIKA/neon-logo.jpg" alt="ABIKA Install" data-alt="alt_install">
 <img src="ABIKA/logo.jpg" alt="ABIKA Logo">
 <img src="ABIKA/abika1.jpeg" alt="ABIKA 1">
 <img src="ABIKA/abika2.jpeg" alt="ABIKA 2">
@@ -46,23 +55,50 @@ a{color:#00d2ff;text-decoration:none}
 <img src="ABIKA/abika11.jpeg" alt="ABIKA 11">
 <img src="ABIKA/abika12.jpeg" alt="ABIKA 12">
 </div>
-<a href="index.html" class="btn-outline">Ana Sayfaya Dön</a>
-<a href="https://github.com/abikaos/abikaos.github.io/releases" class="btn">ABIKA İndir</a>
+<a href="index.html" class="btn-outline" data-i18n="back_btn">Back to Home</a>
+<a href="index.html#download" class="btn" data-i18n="download_btn">Download ABIKA</a>
 
 <div class="lightbox" id="lightbox">
-<button class="close" onclick="closeLightbox()">✕</button>
-<button class="prev" onclick="changeImg(-1)">‹</button>
-<img id="lightboxImg" src="">
+<button class="close" onclick="closeLightbox()" aria-label="Close">✕</button>
+<button class="prev" onclick="changeImg(-1)" aria-label="Previous">‹</button>
+<img id="lightboxImg" src="" alt="">
 <p id="lightboxCaption"></p>
-<button class="next" onclick="changeImg(1)">›</button>
+<button class="next" onclick="changeImg(1)" aria-label="Next">›</button>
 </div>
 
 <script>
+const t={
+en:{back:"← Back to Home",title:"ABIKA GALLERY",hint:"Tap a picture to enlarge it. Use the arrows to browse and X to close.",back_btn:"Back to Home",download_btn:"Download ABIKA",alt_desktop:"ABIKA Desktop",alt_install:"ABIKA Install"},
+tr:{back:"← Ana Sayfaya Dön",title:"ABIKA GALERİ",hint:"Resme tıkla, büyüsün. Oklarla gez, X ile kapat.",back_btn:"Ana Sayfaya Dön",download_btn:"ABIKA İndir",alt_desktop:"ABIKA Masaüstü",alt_install:"ABIKA Kurulum"},
+ar:{back:"← العودة إلى الصفحة الرئيسية",title:"معرض ABIKA",hint:"اضغط على الصورة لتكبيرها. استخدم الأسهم للتنقل وX للإغلاق.",back_btn:"العودة إلى الرئيسية",download_btn:"تحميل ABIKA",alt_desktop:"سطح مكتب ABIKA",alt_install:"تثبيت ABIKA"}
+};
 const imgs = document.querySelectorAll('#galleryGrid img');
 let current = 0;
 const box = document.getElementById('lightbox');
 const boxImg = document.getElementById('lightboxImg');
 const caption = document.getElementById('lightboxCaption');
+
+function setLang(l, e){
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (t[l][k]) el.innerText = t[l][k];
+  });
+  imgs.forEach(img => {
+    const k = img.getAttribute('data-alt');
+    if (k && t[l][k]) img.alt = t[l][k];
+  });
+  const order = {en:0, tr:1, ar:2};
+  document.querySelectorAll('.lang-btn').forEach((b, i) => b.classList.toggle('active', i === order[l]));
+}
+
+// Start in the visitor's language when possible
+(function(){
+  const n = (navigator.language || 'en').slice(0,2).toLowerCase();
+  if (n === 'tr' || n === 'ar') setLang(n);
+})();
+
 imgs.forEach((img, i) => {
   img.onclick = () => { current = i; showImg(); }
 });
